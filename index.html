@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kericho Maternity Ward</title>
+    
+    <!-- Bootstrap CSS (for styling) -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Bootstrap Icons -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.10.0/font/bootstrap-icons.css">
+    <!-- Your custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Navigation Bar -->
+    <nav class="navbar navbar-expand-lg bg-white shadow-sm px-4 py-2">
+        <div class="container-fluid">
+            <a class="navbar-brand fw-bold fs-3" href="#">
+                <i class="bi bi-heart-pulse-fill text-success me-2"></i>Kericho County Maternity Ward
+            </a>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('home')">Home</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('services')">Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('appointments')">Appointments</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('registerPatient')">Register</a></li>
+                    <li class="nav-item"><a class="nav-link" href="#" onclick="showSection('dashboard')">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link text-danger" href="#" onclick="logout()">Logout</a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <main class="container my-4">
+        <!-- ========== HOME SECTION ========== -->
+        <div id="homeSection" class="section-content active">
+            <div class="hero-gradient mb-4 text-center">
+                <h1 class="display-5 fw-bold"> Welcome to Kericho County Maternity Ward</h1>
+                <p class="lead">Providing comprehensive maternal and neonatal care in the heart of Kericho County.</p>
+                <button class="btn btn-light rounded-pill px-4 mt-2" onclick="showSection('registerPatient')">
+                    ➕ New Patient? Register →
+                </button>
+                <button class="btn btn-outline-light rounded-pill mt-2 ms-2" data-bs-toggle="modal" data-bs-target="#loginModal">
+                    🔐 Login →
+                </button>
+            </div>
+            <div class="row g-4">
+                <div class="col-md-4">
+                    <div class="card card-shadow h-100 p-3 text-center">
+                        <i class="bi bi-calendar-heart fs-1 text-primary"></i>
+                        <h4 class="mt-2">Antenatal Care</h4>
+                        <p>Complete ANC tracking and next visit reminders</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-shadow h-100 p-3 text-center">
+                        <i class="bi bi-people-fill fs-1 text-success"></i>
+                        <h4 class="mt-2">Safe Delivery</h4>
+                        <p>24/7 labour & delivery ward with skilled midwives</p>
+                    </div>
+                </div>
+                <div class="col-md-4">
+                    <div class="card card-shadow h-100 p-3 text-center">
+                        <i class="bi bi-chat-dots-fill fs-1 text-info"></i>
+                        <h4 class="mt-2">SMS Reminders</h4>
+                        <p>Automated appointment reminders via text message</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== SERVICES SECTION ========== -->
+        <div id="servicesSection" class="section-content">
+            <h2 class="fw-bold mb-4"><i class="bi bi-grid-3x3-gap-fill"></i> Our Maternal Services</h2>
+            <div class="row" id="servicesList"></div>
+        </div>
+
+        <!-- ========== APPOINTMENTS SECTION ========== -->
+        <div id="appointmentsSection" class="section-content">
+            <div class="card card-shadow p-4">
+                <h3 class="mb-3"><i class="bi bi-calendar-plus"></i> Book New Appointment</h3>
+                <form id="appointmentForm">
+                    <div class="row">
+                        <div class="col-md-6 mb-3">
+                            <input type="text" id="appPatientName" class="form-control" placeholder="Patient Full Name" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="tel" id="appPhone" class="form-control" placeholder="Phone Number (e.g., 254712345678)" required>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <select id="visitType" class="form-select" required>
+                                <option value="">Select Visit Type</option>
+                                <option>Antenatal Care (ANC)</option>
+                                <option>Postnatal Care</option>
+                                <option>Emergency</option>
+                                <option>Immunization</option>
+                                <option>Labor & Delivery</option>
+                            </select>
+                        </div>
+                        <div class="col-md-6 mb-3">
+                            <input type="date" id="appDate" class="form-control" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary-custom">📅 Book Appointment</button>
+                </form>
+                <hr class="my-4">
+                <h4><i class="bi bi-calendar-check"></i> Upcoming Appointments</h4>
+                <div class="table-responsive">
+                    <table class="table table-bordered table-hover">
+                        <thead class="table-success">
+                            <tr>
+                                <th>ID</th><th>Patient</th><th>Phone</th><th>Visit Type</th><th>Date</th><th>Action</th>
+                            </tr>
+                        </thead>
+                        <tbody id="appointmentsList">
+                            <tr><td colspan="6" class="text-center">Loading appointments...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+        
+
+        <!-- ========== REGISTER SECTION ========== -->
+        <div id="registerPatientSection" class="section-content">
+            <div class="row justify-content-center">
+                <div class="col-lg-8">
+                    <div class="card card-shadow p-4">
+                        <h3 class="mb-3"><i class="bi bi-person-plus-fill"></i> Patient Registration</h3>
+                        <form id="patientRegForm">
+                            <div class="row">
+                                <div class="col-md-6 mb-3">
+                                    <input type="text" id="regName" class="form-control" placeholder="Full Name" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="number" id="regAge" class="form-control" placeholder="Age" required>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <select id="regGender" class="form-select" required>
+                                        <option value="">Select Gender</option>
+                                        <option>Female</option>
+                                        <option>Male</option>
+                                        <option>Other</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-6 mb-3">
+                                    <input type="tel" id="regPhone" class="form-control" placeholder="Phone (254...)" required>
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <input type="text" id="regAddress" class="form-control" placeholder="Address / Village">
+                                </div>
+                                <div class="col-md-12 mb-3">
+                                    <input type="password" id="regPassword" class="form-control" placeholder="Create Password" required>
+                                </div>
+                            </div>
+                            <button type="submit" class="btn btn-primary-custom w-100">✅ Register Now</button>
+                        </form>
+                        <p class="mt-3 text-center text-muted small">
+                            Already have an account? 
+                            <a href="#" data-bs-toggle="modal" data-bs-target="#loginModal" class="text-decoration-none">Login here</a>
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- ========== DASHBOARD SECTION ========== -->
+        <div id="dashboardSection" class="section-content">
+            <div class="row">
+                <div class="col-md-6 mb-3">
+                    <div class="card card-shadow p-3">
+                        <h5><i class="bi bi-graph-up"></i> Statistics</h5>
+                        <div id="statsData">Loading statistics...</div>
+                    </div>
+                </div>
+                <div class="col-md-6 mb-3">
+                    <div class="card card-shadow p-3">
+                        <h5><i class="bi bi-people"></i> Recent Mothers</h5>
+                        <div class="table-responsive">
+                            <table class="table table-sm">
+                                <tbody id="dashboardPatients"></tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="card card-shadow p-3">
+                <h5><i class="bi bi-clipboard-heart"></i> Record ANC Visit</h5>
+                <form id="ancRecordForm" class="row g-3">
+                    <div class="col-md-4">
+                        <select id="ancPatientSelect" class="form-select" required>
+                            <option value="">Select Mother</option>
+                        </select>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="date" id="lastANCdate" class="form-control" placeholder="Last ANC Date" required>
+                    </div>
+                    <div class="col-md-4">
+                        <input type="date" id="nextANCvisit" class="form-control" placeholder="Next Visit Date" required>
+                    </div>
+                    <div class="col-12">
+                        <button type="submit" class="btn btn-primary-custom">✅ Record ANC Visit</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </main>
+
+    <!-- ========== LOGIN MODAL (POPUP) ========== -->
+    <div class="modal fade" id="loginModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header bg-primary text-white">
+                    <h5 class="modal-title"><i class="bi bi-box-arrow-in-right"></i> Patient Login</h5>
+                    <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <input type="text" id="loginPatientNo" class="form-control mb-3" placeholder="Patient No (e.g., KCH10001)" required>
+                    <input type="password" id="loginPassword" class="form-control mb-3" placeholder="Password" required>
+                    <div id="loginError" class="text-danger mt-2"></div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Close</button>
+                    <button type="button" id="doLoginBtn" class="btn btn-primary">Login</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <footer class="text-center py-4 mt-5">
+        <p class="mb-0">&copy; 2026 Kericho County Maternity Ward <i class="bi bi-chat-heart"></i> ..for quality maternal care</p>
+    </footer>
+
+    <!-- Bootstrap JavaScript -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.2.3/dist/js/bootstrap.bundle.min.js"></script>
+    <!-- Your custom JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
